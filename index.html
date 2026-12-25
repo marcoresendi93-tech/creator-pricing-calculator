@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Pricing Calculator</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#16324f}label{display:block;margin:14px 0 4px;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px}button{margin-top:20px;padding:12px 20px;border:0;border-radius:8px;background:#0b6e4f;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:24px;background:#f2f7f4;padding:18px;border-radius:12px;line-height:1.6}</style></head>
+<body><h1>Creator Pricing Calculator</h1>
+<p>Price creators by median engagement, not follower count alone.</p>
+<label>Followers</label><input id="followers" type="number" value="26535">
+<label>Median interactions per post</label><input id="median" type="number" value="1024">
+<label>Number of reels</label><input id="reels" type="number" value="25">
+<label>Exclusivity</label><select id="excl"><option value="1">None</option><option value="1.5">Category, 12 months</option></select>
+<label>Paid usage</label><select id="usage"><option value="1">Organic only</option><option value="1.35">30–90 days paid usage</option></select>
+<label>Supporting stories</label><select id="stories"><option value="1">None</option><option value="1.15">Included</option></select>
+<button onclick="calc()">Calculate</button><div id="out"></div>
+<script>
+const fmt=n=>'MXN $'+Math.round(n).toLocaleString('en-US');
+function calc(){
+ const f=+followers.value,m=+median.value,r=+reels.value;
+ const er=f?m/f*100:0;
+ // Base fee anchored to median interactions, calibrated to Mexican micro-creator market ranges.
+ let low=Math.max(4000,m*11), high=Math.max(6000,m*17);
+ const mult=+excl.value*+usage.value*+stories.value; low*=mult; high*=mult;
+ out.innerHTML=`<strong>Median engagement rate:</strong> ${er.toFixed(2)}%<br>
+ <strong>Recommended price per reel:</strong> ${fmt(low)} – ${fmt(high)}<br>
+ <strong>Total for ${r} reels:</strong> ${fmt(low*r)} – ${fmt(high*r)}<br>
+ <small>Organic baseline before VAT unless exclusivity, paid usage or stories are selected. Negotiation reference, not a quote.</small>`;
+}
+calc();
+</script></body></html>
